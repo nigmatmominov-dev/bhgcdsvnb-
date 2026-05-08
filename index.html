@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>useParams — 100% tushunarli qo‘llanma</title>
+    <meta
+      name="description"
+      content="React Router useParams mavzusini eng tushunarli uslubda o‘rgatuvchi mini-sayt: misollar, xatolar, eslab qolish formulalari."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Kontentga o‘tish</a>
+    <div class="orbs" aria-hidden="true">
+      <span style="left:6%; --s:.9; --dx:24px; animation-delay:-1s; animation-duration:16s"></span>
+      <span style="left:14%; --s:1.2; --dx:-18px; animation-delay:-9s; animation-duration:18s"></span>
+      <span style="left:26%; --s:1.05; --dx:14px; animation-delay:-5s; animation-duration:14s"></span>
+      <span style="left:38%; --s:.85; --dx:-10px; animation-delay:-12s; animation-duration:17s"></span>
+      <span style="left:48%; --s:1.35; --dx:22px; animation-delay:-7s; animation-duration:20s"></span>
+      <span style="left:58%; --s:.95; --dx:-16px; animation-delay:-3s; animation-duration:15s"></span>
+      <span style="left:68%; --s:1.15; --dx:10px; animation-delay:-14s; animation-duration:19s"></span>
+      <span style="left:78%; --s:.9; --dx:-22px; animation-delay:-6s; animation-duration:16s"></span>
+      <span style="left:88%; --s:1.25; --dx:16px; animation-delay:-10s; animation-duration:21s"></span>
+      <span style="left:94%; --s:.8; --dx:-12px; animation-delay:-4s; animation-duration:13s"></span>
+    </div>
+
+    <header class="top">
+      <div class="container top__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">/</div>
+          <div class="brand__text">
+            <div class="brand__title">useParams</div>
+            <div class="brand__subtitle">React Router — maksimal tushunarli</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sahifa navigatsiyasi">
+          <a href="./index.html" aria-current="page">Home</a>
+          <a href="./basics.html">Asoslar</a>
+          <a href="./examples.html">Misollar</a>
+          <a href="./mistakes.html">Xatolar</a>
+          <a href="./quiz.html">Mini test</a>
+          <a href="./advanced.html">Advanced</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="badge">React Router: URL → params → component</p>
+            <h1>
+              <span class="grad">useParams</span> ni 100% tushunish uchun bitta
+              sahifa.
+            </h1>
+            <p class="lead">
+              Eng oddiy tilda: URL ichidagi dinamik bo‘laklar (masalan,
+              <code>/users/42</code> dagi <code>42</code>) — bu <b>params</b>.
+              <code>useParams()</code> esa o‘sha params ni component ichida
+              <b>olib beradi</b>.
+            </p>
+
+            <div class="hero__cards">
+              <article class="card">
+                <h3>Qachon kerak?</h3>
+                <p>
+                  Bir xil sahifa ko‘p narsani ko‘rsatsa:
+                  <b>user profili</b>, <b>product</b>, <b>post</b>, <b>order</b>
+                  — hammasi ID orqali.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Nimani beradi?</h3>
+                <p>
+                  URL dan qiymat olib, backendga so‘rov qilish, UI ni moslash,
+                  breadcrumb yasash va hokazo.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Eslab qolish formulasi</h3>
+                <p class="mono">
+                  Route: <b>/users/:id</b> → URL: <b>/users/42</b> →
+                  <span class="pill">{ id: "42" }</span>
+                </p>
+              </article>
+            </div>
+
+            <div class="cta">
+              <a class="btn" href="./basics.html">Boshlaymiz</a>
+              <a class="btn btn--ghost" href="./examples.html">Misollar</a>
+            </div>
+          </div>
+
+          <aside class="hero__panel" aria-label="Tez vizual">
+            <div class="panel">
+              <div class="panel__title">1 daqiqada tushuncha</div>
+              <div class="panel__flow" role="list">
+                <div class="step" role="listitem">
+                  <div class="step__k">1</div>
+                  <div class="step__t">
+                    URL yoziladi:
+                    <span class="chip">/products/iphone-15</span>
+                  </div>
+                </div>
+                <div class="step" role="listitem">
+                  <div class="step__k">2</div>
+                  <div class="step__t">
+                    Route mos keladi:
+                    <span class="chip">/products/:slug</span>
+                  </div>
+                </div>
+                <div class="step" role="listitem">
+                  <div class="step__k">3</div>
+                  <div class="step__t">
+                    Component:
+                    <span class="chip">ProductPage</span>
+                  </div>
+                </div>
+                <div class="step" role="listitem">
+                  <div class="step__k">4</div>
+                  <div class="step__t">
+                    <code>useParams()</code> →
+                    <span class="chip">{ slug: "iphone-15" }</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel--code">
+              <div class="panel__title">Eng kichik snippet</div>
+              <pre class="code"><code>import { Routes, Route } from "react-router-dom";
+import { useParams } from "react-router-dom";
+
+function User() {
+  const { id } = useParams();
+  return &lt;h2&gt;User ID: {id}&lt;/h2&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/users/:id" element={&lt;User /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+              <div class="note">
+                Muhim: <b>params doim string</b>. <code>id</code> raqam bo‘lsa
+                ham, avval string bo‘lib keladi.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <header class="section__head">
+            <h2>Bo‘limlar (alohida page)</h2>
+            <p>
+              Endi hammasi alohida sahifalarda: o‘qish oson, eslab qolish tez.
+            </p>
+          </header>
+
+          <div class="pageGrid">
+            <a class="pageCard" href="./basics.html">
+              <div class="pageCard__top">
+                <div class="pageCard__icon">01</div>
+                <div>
+                  <div class="pageCard__t">Asoslar</div>
+                  <div class="pageCard__d">
+                    useParams nima, qachon ishlatiladi, mental model.
+                  </div>
+                </div>
+              </div>
+              <div class="pageCard__cta">O‘qish →</div>
+            </a>
+
+            <a class="pageCard" href="./examples.html">
+              <div class="pageCard__top">
+                <div class="pageCard__icon">02</div>
+                <div>
+                  <div class="pageCard__t">Misollar</div>
+                  <div class="pageCard__d">
+                    Real route’lar: user, product, nested, admin panel.
+                  </div>
+                </div>
+              </div>
+              <div class="pageCard__cta">Ko‘rish →</div>
+            </a>
+
+            <a class="pageCard" href="./mistakes.html">
+              <div class="pageCard__top">
+                <div class="pageCard__icon">03</div>
+                <div>
+                  <div class="pageCard__t">Xatolar</div>
+                  <div class="pageCard__d">
+                    Undefined, query bilan adashish, type, nested routes.
+                  </div>
+                </div>
+              </div>
+              <div class="pageCard__cta">Tekshirish →</div>
+            </a>
+
+            <a class="pageCard" href="./quiz.html">
+              <div class="pageCard__top">
+                <div class="pageCard__icon">04</div>
+                <div>
+                  <div class="pageCard__t">Mini test</div>
+                  <div class="pageCard__d">
+                    O‘zingni sinab ko‘r. Javoblar “spoiler” bilan.
+                  </div>
+                </div>
+              </div>
+              <div class="pageCard__cta">Boshlash →</div>
+            </a>
+
+            <a class="pageCard" href="./advanced.html">
+              <div class="pageCard__top">
+                <div class="pageCard__icon">05</div>
+                <div>
+                  <div class="pageCard__t">Advanced</div>
+                  <div class="pageCard__d">
+                    useParams + fetch, loader, TS typing, generatePath.
+                  </div>
+                </div>
+              </div>
+              <div class="pageCard__cta">Upgrade →</div>
+            </a>
+          </div>
+
+          <div class="footerCard">
+            <div>
+              <h3>Qisqa xulosa</h3>
+              <p>
+                <b>Path params</b> (<code>:id</code>) → <code>useParams</code>.
+                <b>Query</b> (<code>?q=</code>) → <code>useSearchParams</code>.
+              </p>
+            </div>
+            <div class="footerCard__actions">
+              <a class="btn" href="./basics.html">Boshlash</a>
+              <a class="btn btn--ghost" href="./advanced.html">Advanced</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="container bottom__inner">
+        <div class="muted">
+          Tayyor mini-sahifa. Xohlasangiz keyingi bosqich: “useParams + fetch”
+          bo‘yicha amaliy demo ham qo‘shib beraman.
+        </div>
+        <div class="muted mono">© 2026</div>
+      </div>
+    </footer>
+  </body>
+</html>

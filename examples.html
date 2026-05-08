@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>useParams — Misollar</title>
+    <meta name="description" content="useParams bo‘yicha real hayot misollari: user, product slug, shop, admin panel, breadcrumb." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Kontentga o‘tish</a>
+    <div class="orbs" aria-hidden="true">
+      <span style="left:6%; --s:.9; --dx:24px; animation-delay:-1s; animation-duration:16s"></span>
+      <span style="left:14%; --s:1.2; --dx:-18px; animation-delay:-9s; animation-duration:18s"></span>
+      <span style="left:26%; --s:1.05; --dx:14px; animation-delay:-5s; animation-duration:14s"></span>
+      <span style="left:38%; --s:.85; --dx:-10px; animation-delay:-12s; animation-duration:17s"></span>
+      <span style="left:48%; --s:1.35; --dx:22px; animation-delay:-7s; animation-duration:20s"></span>
+      <span style="left:58%; --s:.95; --dx:-16px; animation-delay:-3s; animation-duration:15s"></span>
+      <span style="left:68%; --s:1.15; --dx:10px; animation-delay:-14s; animation-duration:19s"></span>
+      <span style="left:78%; --s:.9; --dx:-22px; animation-delay:-6s; animation-duration:16s"></span>
+      <span style="left:88%; --s:1.25; --dx:16px; animation-delay:-10s; animation-duration:21s"></span>
+      <span style="left:94%; --s:.8; --dx:-12px; animation-delay:-4s; animation-duration:13s"></span>
+    </div>
+
+    <header class="top">
+      <div class="container top__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">/</div>
+          <div class="brand__text">
+            <div class="brand__title">useParams</div>
+            <div class="brand__subtitle">Misollar</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sahifa navigatsiyasi">
+          <a href="./index.html">Home</a>
+          <a href="./basics.html">Asoslar</a>
+          <a href="./examples.html" aria-current="page">Misollar</a>
+          <a href="./mistakes.html">Xatolar</a>
+          <a href="./quiz.html">Mini test</a>
+          <a href="./advanced.html">Advanced</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="badge">Practice → brain “lock”</p>
+            <h1><span class="grad">Misollar</span> — real route’lar</h1>
+            <p class="lead">
+              Har bir misolda 3 ta narsa bor: <b>Route</b> → <b>URL</b> → <b>Params</b>.
+              Shu patternni ko‘zing o‘rganib ketsa, useParams “avtomat” bo‘ladi.
+            </p>
+            <div class="cta">
+              <a class="btn" href="./quiz.html">Mini test →</a>
+              <a class="btn btn--ghost" href="./basics.html">Asoslar</a>
+            </div>
+          </div>
+
+          <aside class="hero__panel" aria-label="Quick reminder">
+            <div class="panel">
+              <div class="panel__title">1 ta qoida</div>
+              <div class="note">
+                <b>Route’da nom</b> qanday bo‘lsa — <b>useParams key</b> ham o‘sha:
+                <code>/users/:userId</code> → <code>{ userId: "..." }</code>
+              </div>
+              <div class="panel__flow" role="list">
+                <div class="step" role="listitem">
+                  <div class="step__k">!</div>
+                  <div class="step__t">Params <b>string</b> bo‘lib keladi.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <h2>Core misollar</h2>
+            <p>Ko‘p uchraydigan 4 ta scenario.</p>
+          </header>
+
+          <div class="examples">
+            <article class="ex">
+              <div class="ex__head">
+                <h3>1) User profili (ID)</h3>
+                <p class="muted">/users/:id</p>
+              </div>
+              <div class="ex__body">
+                <div class="ex__cols">
+                  <div class="box">
+                    <div class="box__t">Route</div>
+                    <div class="mono">/users/:id</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">URL</div>
+                    <div class="mono">/users/42</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">Params</div>
+                    <div class="mono"><span class="pill">{ id: "42" }</span></div>
+                  </div>
+                </div>
+                <details class="details">
+                  <summary>Component ichida</summary>
+                  <pre class="code"><code>function UserPage() {
+  const { id } = useParams();
+  // fetch(`/api/users/${id}`)
+}</code></pre>
+                </details>
+              </div>
+            </article>
+
+            <article class="ex">
+              <div class="ex__head">
+                <h3>2) Product (slug)</h3>
+                <p class="muted">/products/:slug</p>
+              </div>
+              <div class="ex__body">
+                <div class="ex__cols">
+                  <div class="box">
+                    <div class="box__t">Route</div>
+                    <div class="mono">/products/:slug</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">URL</div>
+                    <div class="mono">/products/iphone-15</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">Params</div>
+                    <div class="mono"><span class="pill">{ slug: "iphone-15" }</span></div>
+                  </div>
+                </div>
+                <details class="details">
+                  <summary>SEO + backend</summary>
+                  <pre class="code"><code>function ProductPage() {
+  const { slug } = useParams();
+  // fetch(`/api/products/${slug}`)
+}</code></pre>
+                </details>
+              </div>
+            </article>
+
+            <article class="ex">
+              <div class="ex__head">
+                <h3>3) 2 ta parametr</h3>
+                <p class="muted">/shop/:category/:id</p>
+              </div>
+              <div class="ex__body">
+                <div class="ex__cols">
+                  <div class="box">
+                    <div class="box__t">Route</div>
+                    <div class="mono">/shop/:category/:id</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">URL</div>
+                    <div class="mono">/shop/phones/77</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">Params</div>
+                    <div class="mono"><span class="pill">{ category: "phones", id: "77" }</span></div>
+                  </div>
+                </div>
+                <details class="details">
+                  <summary>Destructuring</summary>
+                  <pre class="code"><code>function ShopItem() {
+  const { category, id } = useParams();
+}</code></pre>
+                </details>
+              </div>
+            </article>
+
+            <article class="ex">
+              <div class="ex__head">
+                <h3>4) Admin panel</h3>
+                <p class="muted">/admin/users/:userId/orders/:orderId</p>
+              </div>
+              <div class="ex__body">
+                <div class="ex__cols">
+                  <div class="box">
+                    <div class="box__t">Route</div>
+                    <div class="mono">/admin/users/:userId/orders/:orderId</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">URL</div>
+                    <div class="mono">/admin/users/7/orders/991</div>
+                  </div>
+                  <div class="box">
+                    <div class="box__t">Params</div>
+                    <div class="mono"><span class="pill">{ userId: "7", orderId: "991" }</span></div>
+                  </div>
+                </div>
+                <details class="details">
+                  <summary>Qanday ishlatish</summary>
+                  <pre class="code"><code>function AdminOrder() {
+  const { userId, orderId } = useParams();
+  // fetch(`/api/admin/users/${userId}/orders/${orderId}`)
+}</code></pre>
+                </details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <header class="section__head">
+            <h2>Breadcrumb (UX) uchun super foydali</h2>
+            <p>Params bilan “yo‘l” (breadcrumb) yasash.</p>
+          </header>
+
+          <div class="grid2">
+            <article class="card card--big">
+              <h3>Idea</h3>
+              <p class="muted">
+                URL: <code>/users/42</code> bo‘lsa, UI’da:
+                <span class="pill">Home</span> → <span class="pill">Users</span> → <span class="pill">42</span>
+              </p>
+              <div class="note">
+                Real project’da “42” o‘rniga user name (Ali) chiqishi uchun:
+                <b>id</b> orqali backenddan userni olib, title’ni yangilaysiz.
+              </div>
+            </article>
+
+            <article class="card card--big">
+              <h3>Mini snippet</h3>
+              <pre class="code"><code>function Breadcrumb() {
+  const { id } = useParams();
+  return (
+    &lt;nav&gt;
+      &lt;a href="/"&gt;Home&lt;/a&gt; / &lt;a href="/users"&gt;Users&lt;/a&gt; / {id}
+    &lt;/nav&gt;
+  );
+}</code></pre>
+            </article>
+          </div>
+
+          <div class="footerCard">
+            <div>
+              <h3>Endi “xatolar”ni ko‘rib chiqamiz</h3>
+              <p>Misollardan keyin, xatolarni bilsangiz, 90% muammo yo‘q bo‘ladi.</p>
+            </div>
+            <div class="footerCard__actions">
+              <a class="btn" href="./mistakes.html">Xatolar →</a>
+              <a class="btn btn--ghost" href="./quiz.html">Test</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="container bottom__inner">
+        <div class="muted">useParams — Misollar</div>
+        <div class="muted mono">© 2026</div>
+      </div>
+    </footer>
+  </body>
+</html>

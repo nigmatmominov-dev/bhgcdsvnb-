@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>useParams — Mini test</title>
+    <meta name="description" content="useParams bo‘yicha mini test: route + url → params. Javoblar ochiladigan (spoiler) formatda." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Kontentga o‘tish</a>
+    <div class="orbs" aria-hidden="true">
+      <span style="left:6%; --s:.9; --dx:24px; animation-delay:-1s; animation-duration:16s"></span>
+      <span style="left:14%; --s:1.2; --dx:-18px; animation-delay:-9s; animation-duration:18s"></span>
+      <span style="left:26%; --s:1.05; --dx:14px; animation-delay:-5s; animation-duration:14s"></span>
+      <span style="left:38%; --s:.85; --dx:-10px; animation-delay:-12s; animation-duration:17s"></span>
+      <span style="left:48%; --s:1.35; --dx:22px; animation-delay:-7s; animation-duration:20s"></span>
+      <span style="left:58%; --s:.95; --dx:-16px; animation-delay:-3s; animation-duration:15s"></span>
+      <span style="left:68%; --s:1.15; --dx:10px; animation-delay:-14s; animation-duration:19s"></span>
+      <span style="left:78%; --s:.9; --dx:-22px; animation-delay:-6s; animation-duration:16s"></span>
+      <span style="left:88%; --s:1.25; --dx:16px; animation-delay:-10s; animation-duration:21s"></span>
+      <span style="left:94%; --s:.8; --dx:-12px; animation-delay:-4s; animation-duration:13s"></span>
+    </div>
+
+    <header class="top">
+      <div class="container top__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">/</div>
+          <div class="brand__text">
+            <div class="brand__title">useParams</div>
+            <div class="brand__subtitle">Mini test</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sahifa navigatsiyasi">
+          <a href="./index.html">Home</a>
+          <a href="./basics.html">Asoslar</a>
+          <a href="./examples.html">Misollar</a>
+          <a href="./mistakes.html">Xatolar</a>
+          <a href="./quiz.html" aria-current="page">Mini test</a>
+          <a href="./advanced.html">Advanced</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="badge">10 daqiqa → 10/10 confidence</p>
+            <h1><span class="grad">Mini test</span> — o‘zingni tekshir</h1>
+            <p class="lead">
+              Qoidasi bitta: Route’dagi <code>:</code> nomlar key bo‘ladi, URL’dagi joylar esa value.
+              Javobni ko‘rish uchun pastdagi “Javob”ni ochasiz.
+            </p>
+            <div class="cta">
+              <a class="btn" href="./advanced.html">Advanced →</a>
+              <a class="btn btn--ghost" href="./mistakes.html">Xatolar</a>
+            </div>
+          </div>
+
+          <aside class="hero__panel" aria-label="Target">
+            <div class="panel">
+              <div class="panel__title">Target</div>
+              <div class="note">
+                Har savolda o‘zingiz ichingizda shuni ayting:
+                <b>Route</b> → <b>URL</b> → <b>{ key: "value" }</b>
+              </div>
+              <div class="panel__flow" role="list">
+                <div class="step" role="listitem">
+                  <div class="step__k">★</div>
+                  <div class="step__t">Params doim <b>string</b>.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <h2>Savollar</h2>
+            <p>Javoblarni ko‘rishdan oldin, 10 sekund o‘ylab ko‘ring.</p>
+          </header>
+
+          <div class="quiz">
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 1</div>
+                <div class="q__b mono">Route: /posts/:postId</div>
+                <div class="q__b mono">URL: /posts/abc123</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer mono">{ postId: "abc123" }</div>
+              </details>
+            </div>
+
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 2</div>
+                <div class="q__b mono">Route: /a/:x/b/:y</div>
+                <div class="q__b mono">URL: /a/10/b/20</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer mono">{ x: "10", y: "20" }</div>
+              </details>
+            </div>
+
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 3</div>
+                <div class="q__b mono">Route: /users/:userId/orders/:orderId</div>
+                <div class="q__b mono">URL: /users/7/orders/991</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer mono">{ userId: "7", orderId: "991" }</div>
+              </details>
+            </div>
+
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 4</div>
+                <div class="q__b mono">Route: /products/:slug</div>
+                <div class="q__b mono">URL: /products/iphone-15?ref=instagram</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer">
+                  <div class="mono">{ slug: "iphone-15" }</div>
+                  <div class="muted">Query (<code>ref=instagram</code>) params emas.</div>
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 5</div>
+                <div class="q__b mono">Route: /users/:id</div>
+                <div class="q__b mono">URL: /users</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer">
+                  <b>Match bo‘lmaydi</b> yoki <b>id yo‘q</b>. (To‘g‘ri URL: <code>/users/...</code>)
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz__q">
+              <div class="q">
+                <div class="q__t">Savol 6</div>
+                <div class="q__b mono">Route: /shop/:category/:id</div>
+                <div class="q__b mono">URL: /shop/phones/77</div>
+              </div>
+              <details class="details">
+                <summary>Javob</summary>
+                <div class="answer mono">{ category: "phones", id: "77" }</div>
+              </details>
+            </div>
+          </div>
+
+          <div class="footerCard">
+            <div>
+              <h3>Level up</h3>
+              <p>Endi advanced sahifaga o‘tib, useParams’ni “real loyiha”ga ulaymiz.</p>
+            </div>
+            <div class="footerCard__actions">
+              <a class="btn" href="./advanced.html">Advanced →</a>
+              <a class="btn btn--ghost" href="./index.html">Home</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="container bottom__inner">
+        <div class="muted">useParams — Mini test</div>
+        <div class="muted mono">© 2026</div>
+      </div>
+    </footer>
+  </body>
+</html>

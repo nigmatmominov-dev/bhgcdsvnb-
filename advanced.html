@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>useParams — Advanced</title>
+    <meta
+      name="description"
+      content="useParams advanced: fetch patterns, TypeScript typing, generatePath, decode, nested routes, data router idea."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Kontentga o‘tish</a>
+    <div class="orbs" aria-hidden="true">
+      <span style="left:6%; --s:.9; --dx:24px; animation-delay:-1s; animation-duration:16s"></span>
+      <span style="left:14%; --s:1.2; --dx:-18px; animation-delay:-9s; animation-duration:18s"></span>
+      <span style="left:26%; --s:1.05; --dx:14px; animation-delay:-5s; animation-duration:14s"></span>
+      <span style="left:38%; --s:.85; --dx:-10px; animation-delay:-12s; animation-duration:17s"></span>
+      <span style="left:48%; --s:1.35; --dx:22px; animation-delay:-7s; animation-duration:20s"></span>
+      <span style="left:58%; --s:.95; --dx:-16px; animation-delay:-3s; animation-duration:15s"></span>
+      <span style="left:68%; --s:1.15; --dx:10px; animation-delay:-14s; animation-duration:19s"></span>
+      <span style="left:78%; --s:.9; --dx:-22px; animation-delay:-6s; animation-duration:16s"></span>
+      <span style="left:88%; --s:1.25; --dx:16px; animation-delay:-10s; animation-duration:21s"></span>
+      <span style="left:94%; --s:.8; --dx:-12px; animation-delay:-4s; animation-duration:13s"></span>
+    </div>
+
+    <header class="top">
+      <div class="container top__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">/</div>
+          <div class="brand__text">
+            <div class="brand__title">useParams</div>
+            <div class="brand__subtitle">Advanced (real loyiha darajasi)</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sahifa navigatsiyasi">
+          <a href="./index.html">Home</a>
+          <a href="./basics.html">Asoslar</a>
+          <a href="./examples.html">Misollar</a>
+          <a href="./mistakes.html">Xatolar</a>
+          <a href="./quiz.html">Mini test</a>
+          <a href="./advanced.html" aria-current="page">Advanced</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="badge">Pro mindset: validate → load → render</p>
+            <h1><span class="grad">Advanced</span> — “real project” patternlar</h1>
+            <p class="lead">
+              Bu yerda useParams’ni amaliyotga ulaymiz: backend so‘rov, xatoni ushlash,
+              TypeScript, link yasash, decode va nested routes.
+            </p>
+            <div class="cta">
+              <a class="btn" href="./index.html">Home</a>
+              <a class="btn btn--ghost" href="./quiz.html">Test</a>
+            </div>
+          </div>
+
+          <aside class="hero__panel" aria-label="Quick rules">
+            <div class="panel">
+              <div class="panel__title">3 ta pro qoida</div>
+              <div class="panel__flow" role="list">
+                <div class="step" role="listitem">
+                  <div class="step__k">1</div>
+                  <div class="step__t"><b>Validate</b>: params borligini tekshir</div>
+                </div>
+                <div class="step" role="listitem">
+                  <div class="step__k">2</div>
+                  <div class="step__t"><b>Convert</b>: number kerak bo‘lsa parse qil</div>
+                </div>
+                <div class="step" role="listitem">
+                  <div class="step__k">3</div>
+                  <div class="step__t"><b>Load</b>: fetch / loader bilan data ol</div>
+                </div>
+              </div>
+              <div class="note">
+                <b>Goal</b>: URL noto‘g‘ri bo‘lsa ham app “crash” bo‘lmasin — chiroyli error ko‘rsin.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <h2>Pattern 1: useParams + fetch (klassik)</h2>
+            <p>Eng ko‘p ishlatiladigan yondashuv.</p>
+          </header>
+
+          <article class="ex">
+            <div class="ex__head">
+              <h3>Validate → fetch</h3>
+              <p class="muted">Loading / Error state bilan</p>
+            </div>
+            <div class="ex__body">
+              <pre class="code"><code>function UserPage() {
+  const { id } = useParams();
+  const [state, setState] = React.useState({ status: "idle" });
+
+  React.useEffect(() =&gt; {
+    if (!id) return;
+    let canceled = false;
+    setState({ status: "loading" });
+
+    fetch(`/api/users/${id}`)
+      .then(r =&gt; (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .then(data =&gt; {
+        if (!canceled) setState({ status: "success", data });
+      })
+      .catch(err =&gt; {
+        if (!canceled) setState({ status: "error", error: String(err) });
+      });
+
+    return () =&gt; { canceled = true; };
+  }, [id]);
+
+  if (!id) return &lt;div&gt;ID topilmadi.&lt;/div&gt;;
+  if (state.status === "loading") return &lt;div&gt;Loading...&lt;/div&gt;;
+  if (state.status === "error") return &lt;div&gt;Error: {state.error}&lt;/div&gt;;
+  if (state.status !== "success") return null;
+
+  return &lt;pre&gt;{JSON.stringify(state.data, null, 2)}&lt;/pre&gt;;
+}</code></pre>
+              <div class="note">
+                <b>Nega canceled?</b> Component unmount bo‘lsa (route o‘zgarsa), setState “warning” bo‘lmasin.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <header class="section__head">
+            <h2>Pattern 2: Link yasash (generatePath fikri)</h2>
+            <p>Route’ni qo‘lda string “concatenate” qilib adashib qolmaslik.</p>
+          </header>
+
+          <div class="grid2">
+            <article class="card card--big">
+              <h3>Qo‘lda qilish (xato ehtimoli bor)</h3>
+              <pre class="code"><code>const href = `/users/${id}`;</code></pre>
+              <div class="note">
+                Oddiy joylarda ok. Lekin route murakkab bo‘lsa, typo ko‘payadi.
+              </div>
+            </article>
+
+            <article class="card card--big">
+              <h3>generatePath (g‘oya)</h3>
+              <pre class="code"><code>// react-router-dom’da generatePath bor:
+// generatePath("/users/:id", { id: "42" })  → "/users/42"</code></pre>
+              <div class="note">
+                Bu “enterprise” uslub: route shablon bitta joyda, linklar avtomatik.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <h2>Pattern 3: decode va xavfsizlik</h2>
+            <p>URL encoding bo‘lsa nima bo‘ladi?</p>
+          </header>
+
+          <div class="grid2">
+            <article class="card card--big">
+              <h3>Encoding</h3>
+              <p class="muted">
+                Masalan, slug ichida bo‘sh joy bo‘lsa URL encoding bo‘ladi:
+                <code>hello%20world</code>.
+              </p>
+              <div class="note">
+                Ko‘pincha router sizga allaqachon normal string beradi, lekin
+                “edge case”larda <code>decodeURIComponent</code> fikri yodda tursin.
+              </div>
+            </article>
+            <article class="card card--big">
+              <h3>Xavfsizlik (real)</h3>
+              <p class="muted">
+                Params — user kiritadigan inputga o‘xshaydi. Shuning uchun backendga yuborishdan oldin
+                formatini tekshirish (regex, number check) yaxshi.
+              </p>
+              <div class="note">
+                <b>Misol</b>: orderId faqat raqam bo‘lishi kerak → raqam bo‘lmasa 400/Not Found UI.
+              </div>
+            </article>
+          </div>
+
+          <div class="footerCard">
+            <div>
+              <h3>Finish</h3>
+              <p>Asoslar + misollar + xatolar + test + advanced = useParams 100%.</p>
+            </div>
+            <div class="footerCard__actions">
+              <a class="btn" href="./quiz.html">Test →</a>
+              <a class="btn btn--ghost" href="./index.html">Home</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="container bottom__inner">
+        <div class="muted">useParams — Advanced</div>
+        <div class="muted mono">© 2026</div>
+      </div>
+    </footer>
+  </body>
+</html>
